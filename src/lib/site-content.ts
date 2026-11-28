@@ -44,8 +44,52 @@ export function useContactInfo() {
     ? `https://wa.me/${phone.replace(/[^0-9]/g, "")}`
     : "https://wa.me/";
   const dbSocials = (data?.socials ?? []).filter((s): s is Social => !!s?.href && !!s?.icon);
-  const socials: Social[] = dbSocials.length > 0 ? dbSocials : (FALLBACK_SOCIALS as unknown as Social[]);
-  return { email, phone, waHref, socials };
+  const fallback = FALLBACK_SOCIALS as unknown as Social[];
+  const raw = dbSocials.length > 0 ? dbSocials : fallback;
+
+  // Preferred footer order: WhatsApp → GitHub → Email (then any others)
+  const rank = (s: Social) => {
+    const n = `${s.name} ${s.icon} ${s.href}`.toLowerCase();
+    if (n.includes("whatsapp") || n.includes("wa.me")) return 0;
+    if (n.includes("github")) return 1;
+    if (n.includes("mail") || n.includes("gmail") || n.includes("mailto")) return 2;
+    return 10;
+  };
+  const socials = [...raw]
+    .map((s) => {
+      // Normalize icon names so Mail never shows for WhatsApp
+      const n = `${s.name} ${s.icon} ${s.href}`.toLowerCase();
+      if (n.includes("whatsapp") || n.includes("wa.me")) return { ...s, icon: "whatsapp", name: s.name || "WhatsApp" };
+      if (n.includes("github")) return { ...s, icon: "github", name: s.name || "GitHub" };
+      if (n.includes("mail") || n.includes("gmail") || n.includes("mailto")) return { ...s, icon: "mail", name: s.name || "Email" };
+      return s;
+    })
+    .sort((a, b) => rank(a) - rank(b));
+
+  // Ensure WhatsApp / GitHub / Email always present in that order when missing
+  const ensure: Social[] = [];
+  if (!socials.some((s) => rank(s) === 0)) {
+    ensure.push({ name: "WhatsApp", href: waHref || "https://wa.me/", icon: "whatsapp" });
+  }
+  if (!socials.some((s) => rank(s) === 1)) {
+    const gh = fallback.find((s) => rank(s) === 1);
+    if (gh) ensure.push(gh);
+  }
+  if (!socials.some((s) => rank(s) === 2)) {
+    ensure.push({ name: "Email", href: `mailto:${email}`, icon: "mail" });
+  }
+  const merged = [...ensure, ...socials].sort((a, b) => rank(a) - rank(b));
+  // de-dupe by icon
+  const seen = new Set<string>();
+  const ordered: Social[] = [];
+  for (const s of merged) {
+    const k = rank(s) < 10 ? String(rank(s)) : s.icon + s.href;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    ordered.push(s);
+  }
+
+  return { email, phone, waHref, socials: ordered };
 }
 
 /** Resolve a possibly-expired signed URL from Supabase storage to a fresh one. */

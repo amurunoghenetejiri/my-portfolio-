@@ -18,8 +18,8 @@ export const BRAND = {
 
 export const SOCIALS = [
   { name: "WhatsApp", href: "https://wa.me/", icon: "whatsapp" },
-  { name: "Gmail", href: "mailto:contact@d4tech.dev", icon: "mail" },
   { name: "GitHub", href: "https://github.com/", icon: "github" },
+  { name: "Email", href: "mailto:contact@d4tech.dev", icon: "mail" },
   { name: "LinkedIn", href: "https://linkedin.com/", icon: "linkedin" },
   { name: "Instagram", href: "https://instagram.com/", icon: "instagram" },
   { name: "Facebook", href: "https://facebook.com/", icon: "facebook" },

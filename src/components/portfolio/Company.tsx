@@ -27,15 +27,17 @@ export function Company() {
           transition={{ duration: 0.8 }}
           className="lg:col-span-5"
         >
-          <div className="relative aspect-square rounded-3xl overflow-hidden glass p-8 flex items-center justify-center">
-            <div className="absolute -inset-16 rounded-full bg-emerald-500/10 blur-3xl" />
-            <div className="absolute inset-8 rounded-full border border-emerald-400/20 animate-pulse-ring" />
-            <img
-              src={LOGO_URL}
-              alt="D4 TECH logo"
-              className="relative w-full max-w-sm h-auto object-contain drop-shadow-[0_0_40px_rgba(52,211,153,.4)]"
-              loading="lazy"
-            />
+          <div className="relative aspect-square flex items-center justify-center">
+            <div className="absolute -inset-8 rounded-full bg-emerald-500/15 blur-3xl" />
+            <div className="relative size-[min(100%,22rem)] max-w-full rounded-full overflow-hidden glass border border-emerald-400/35 shadow-[0_0_50px_-8px_rgba(52,211,153,.55)] ring-2 ring-emerald-400/20">
+              <div className="absolute inset-3 rounded-full border border-emerald-400/25 animate-pulse-ring pointer-events-none" />
+              <img
+                src={LOGO_URL}
+                alt="D4 TECH logo"
+                className="relative h-full w-full object-cover object-center drop-shadow-[0_0_40px_rgba(52,211,153,.4)]"
+                loading="lazy"
+              />
+            </div>
           </div>
         </motion.div>
 
