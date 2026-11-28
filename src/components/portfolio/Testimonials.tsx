@@ -59,7 +59,12 @@ export function Testimonials() {
       setOpenForm(false);
     } catch (err: any) {
       console.error(err);
-      toast.error(err?.message || "Could not send. Try again later.");
+      const msg = String(err?.message || "");
+      if (msg.includes("relation") || msg.includes("does not exist") || msg.includes("42P01")) {
+        toast.error("Testimonials are not set up yet. The site owner needs to run the SQL setup.");
+      } else {
+        toast.error(msg || "Could not send. Try again later.");
+      }
     } finally {
       setSending(false);
     }
