@@ -21,6 +21,7 @@ export type SiteProfile = {
   contact_email: string | null;
   contact_phone: string | null;
   socials: Social[] | null;
+  skills?: unknown;
 };
 
 export function useSiteProfile() {
@@ -56,4 +57,76 @@ export function useResolvedImage(src: string | null | undefined) {
     return () => { mounted = false; };
   }, [src]);
   return resolved;
+}
+
+export type SkillItem = { name: string; level: number };
+
+export const DEFAULT_SKILLS: SkillItem[] = [
+  { name: "React / Next.js", level: 95 },
+  { name: "TypeScript", level: 92 },
+  { name: "JavaScript", level: 94 },
+  { name: "HTML5 & CSS3", level: 98 },
+  { name: "Tailwind CSS", level: 96 },
+  { name: "UI / UX Design", level: 93 },
+  { name: "Figma & Prototyping", level: 90 },
+  { name: "Graphic Design", level: 95 },
+  { name: "Branding", level: 90 },
+  { name: "Node.js", level: 86 },
+  { name: "Supabase", level: 88 },
+  { name: "API Integration", level: 90 },
+  { name: "Python", level: 82 },
+  { name: "Kotlin / Android", level: 80 },
+  { name: "AI Integration", level: 87 },
+  { name: "Prompt Engineering", level: 89 },
+  { name: "Responsive Web Design", level: 96 },
+  { name: "Git & GitHub", level: 91 },
+];
+
+export function parseSkills(raw: unknown): SkillItem[] {
+  if (!Array.isArray(raw) || raw.length === 0) return DEFAULT_SKILLS;
+  const out: SkillItem[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const o = item as Record<string, unknown>;
+    const name = String(o.name ?? o.title ?? "").trim();
+    const level = Math.max(0, Math.min(100, Number(o.level ?? o.percent ?? 80) || 80));
+    if (name) out.push({ name, level });
+  }
+  return out.length ? out : DEFAULT_SKILLS;
+}
+
+export function useSiteSkills() {
+  const { data, isLoading } = useSiteProfile();
+  const skills = parseSkills(data?.skills as unknown);
+  return { skills, isLoading, profileId: data?.id ?? null };
+}
+
+export type TestimonialRow = {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  avatar_url: string | null;
+  status: "pending" | "approved" | "rejected";
+  source: "admin" | "public";
+  sort_order: number;
+  created_at: string;
+};
+
+export function useApprovedTestimonials() {
+  return useQuery({
+    queryKey: ["testimonials", "approved"],
+    queryFn: async () => {
+      const client = supabase as any;
+      const { data, error } = await client
+        .from("testimonials")
+        .select("*")
+        .eq("status", "approved")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as TestimonialRow[];
+    },
+    staleTime: 30_000,
+  });
 }
