@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import {
-  Globe, Code2, Briefcase, User, Palette, Sparkles,
-  ShieldCheck, Bot, CreditCard, LayoutDashboard, Database, PenTool,
+  Globe, Code2, Briefcase, User, Palette, PenTool,
+  ShieldCheck, Bot, CreditCard, LayoutDashboard, Database, Layers,
 } from "lucide-react";
 import { GlassCard, Section } from "./Section";
 
@@ -11,13 +11,13 @@ const services = [
   { icon: Briefcase, title: "Business Websites", desc: "Premium presence for ambitious brands." },
   { icon: User, title: "Portfolio Websites", desc: "Personal brands that stand out." },
   { icon: Palette, title: "Graphic Design", desc: "Print, social, and brand visuals." },
-  { icon: Sparkles, title: "Logo Design", desc: "Marks that scale from favicon to billboard." },
+  { icon: PenTool, title: "Logo Design", desc: "Marks that scale from favicon to billboard." },
   { icon: ShieldCheck, title: "Brand Identity", desc: "Systems, guidelines, and visual language." },
   { icon: Bot, title: "AI Chatbots", desc: "Smart assistants that actually help." },
   { icon: CreditCard, title: "Fintech Platforms", desc: "Wallets, dashboards, and payments." },
   { icon: LayoutDashboard, title: "Dashboard Development", desc: "Data-dense interfaces made simple." },
   { icon: Database, title: "Database Integration", desc: "Supabase, Postgres, secure by default." },
-  { icon: PenTool, title: "UI/UX Design", desc: "Interfaces users love returning to." },
+  { icon: Layers, title: "UI/UX Design", desc: "Interfaces users love returning to." },
 ];
 
 export function Services() {

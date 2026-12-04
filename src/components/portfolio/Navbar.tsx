@@ -95,9 +95,7 @@ export function Navbar() {
             >
               {light ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <a href="#contact" className="btn-emerald hidden md:inline-flex text-xs py-2 px-4">
-              Hire Me
-            </a>
+            <button type="button" data-hire-me className="btn-emerald hidden md:inline-flex text-xs py-2 px-4">Hire Me</button>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
@@ -155,9 +153,7 @@ export function Navbar() {
                   </motion.a>
                 ))}
               </nav>
-              <a href="#contact" onClick={() => setOpen(false)} className="btn-emerald mt-8 w-full">
-                Hire Me
-              </a>
+              <button type="button" data-hire-me onClick={() => setOpen(false)} className="btn-emerald mt-8 w-full">Hire Me</button>
             </motion.div>
           </motion.div>
         )}
