@@ -31,16 +31,21 @@ export function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="lg:col-span-4"
+          className="lg:col-span-4 flex justify-center lg:justify-start"
         >
-          <div className="relative rounded-3xl overflow-hidden glass p-3">
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
-              <img src={CEO_URL} alt="Amurun Destiny" className="h-full w-full object-cover" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="text-xs uppercase tracking-widest text-emerald-300">Amurun Destiny</div>
-                <div className="text-lg font-display font-bold text-metallic">Founder & CEO — D4 TECH</div>
-              </div>
+          <div className="relative w-full max-w-[280px] sm:max-w-[320px] mx-auto lg:mx-0">
+            <div className="relative aspect-square w-full">
+              {/* Transparent frame — no extra black plate; image itself is the circular portrait */}
+              <img
+                src={CEO_URL}
+                alt="Amurun Destiny — Founder & CEO of D4 TECH"
+                className="relative z-10 h-full w-full object-contain object-center drop-shadow-[0_0_40px_rgba(52,211,153,.35)]"
+                loading="lazy"
+              />
+            </div>
+            <div className="mt-4 text-center lg:text-left">
+              <div className="text-xs uppercase tracking-widest text-emerald-300">Amurun Destiny</div>
+              <div className="text-lg font-display font-bold text-metallic">Founder & CEO — D4 TECH</div>
             </div>
           </div>
         </motion.div>
