@@ -25,9 +25,9 @@ export function Company() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="md:col-span-4 lg:col-span-3 flex md:block justify-center"
+          className="md:col-span-4 lg:col-span-4 flex md:block justify-center"
         >
-          <div className="relative mx-auto w-36 h-36 sm:w-40 sm:h-40 md:w-full md:max-w-[11.5rem] md:aspect-square">
+          <div className="relative mx-auto w-48 h-48 sm:w-52 sm:h-52 md:w-full md:max-w-[15rem] lg:max-w-[16.5rem] md:aspect-square">
             <div className="absolute -inset-3 rounded-full bg-emerald-500/20 blur-2xl" />
             <div className="relative h-full w-full rounded-full overflow-hidden border border-emerald-400/40 shadow-[0_0_36px_-6px_rgba(52,211,153,.5)] ring-1 ring-emerald-400/25 bg-black/40">
               <img
@@ -40,7 +40,7 @@ export function Company() {
           </div>
         </motion.div>
 
-        <div className="md:col-span-8 lg:col-span-9 space-y-3">
+        <div className="md:col-span-8 lg:col-span-8 space-y-3">
           <GlassCard className="!p-4 sm:!p-5">
             <div className="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-emerald-gradient">Our Story</div>
             <p className="mt-2 text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
