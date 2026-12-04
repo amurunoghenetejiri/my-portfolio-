@@ -34,6 +34,8 @@ function ProfilePage() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["site-profile"] });
       qc.invalidateQueries({ queryKey: ["public-profile"] });
+      qc.invalidateQueries({ queryKey: ["public-site-profile"] });
+      qc.invalidateQueries({ queryKey: ["public-cv-url"] });
     },
   });
 
