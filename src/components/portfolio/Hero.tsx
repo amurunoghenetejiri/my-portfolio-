@@ -178,21 +178,55 @@ export function Hero() {
             ) : null}
           </motion.div>
 
+          {/* Portrait — circular animated frame (restored) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 order-1 lg:order-2"
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+            className="lg:col-span-6 order-1 lg:order-2 flex justify-center"
           >
-            <div className="relative mx-auto max-w-md">
-              <div className="absolute -inset-6 rounded-[2rem] bg-emerald-400/15 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-emerald-400/20 bg-black/20 shadow-2xl">
+            <div className="relative w-[280px] sm:w-[380px] md:w-[460px] lg:w-[520px] aspect-square animate-float">
+              {/* Outer rotating conic ring */}
+              <div
+                className="absolute -inset-4 rounded-full animate-spin-slow"
+                style={{
+                  background:
+                    "conic-gradient(from 90deg, transparent 0deg, oklch(0.78 0.24 148 / .9) 60deg, transparent 180deg, oklch(0.78 0.24 148 / .5) 260deg, transparent 340deg)",
+                  mask: "radial-gradient(circle, transparent 68%, black 69%, black 74%, transparent 75%)",
+                  WebkitMask: "radial-gradient(circle, transparent 68%, black 69%, black 74%, transparent 75%)",
+                  filter: "drop-shadow(0 0 24px oklch(0.78 0.24 148 / 0.5))",
+                }}
+              />
+              {/* Solid glow ring */}
+              <div className="absolute inset-0 rounded-full ring-2 ring-emerald-400/70 shadow-[0_0_80px_-10px_rgba(52,211,153,.6),inset_0_0_60px_-10px_rgba(52,211,153,.35)]" />
+              {/* Dashed inner ring */}
+              <div className="absolute inset-2 rounded-full border border-dashed border-emerald-300/30 animate-pulse-ring" />
+              {/* Portrait */}
+              <div className="absolute inset-3 rounded-full overflow-hidden bg-black">
                 <SafeImage
                   src={portraitSrc}
-                  alt={name}
-                  className="aspect-[4/5] w-full object-cover"
+                  alt={`${name} — ${role} of ${company}`}
+                  className="h-full w-full object-cover"
+                  loading="eager"
                 />
               </div>
+              {/* Floating badges */}
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute -left-4 top-8 glass rounded-2xl px-3 py-2 text-xs"
+              >
+                <div className="text-emerald-300 font-semibold">{role}</div>
+                <div className="text-muted-foreground">{company}</div>
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 5, repeat: Infinity }}
+                className="absolute -right-4 bottom-10 glass rounded-2xl px-3 py-2 text-xs"
+              >
+                <div className="text-emerald-300 font-semibold">{school.split("(")[0]?.trim() || school || "School"}</div>
+                <div className="text-muted-foreground">{course || "—"}</div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
