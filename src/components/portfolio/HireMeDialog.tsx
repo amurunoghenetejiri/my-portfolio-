@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, Send, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { notifyTelegramLead } from "@/lib/notify-telegram";
 
 /**
  * Global Hire Me dialog. Opens whenever anything clicks an element with
@@ -72,6 +73,18 @@ export function HireMeDialog() {
     const { error: err } = await supabase.from("leads").insert(payload);
     if (err) { setError(err.message); setState("error"); return; }
     setState("sent");
+      void notifyTelegramLead({
+        action: "Hire Me request",
+        name: payload.full_name,
+        email: payload.email,
+        phone: payload.phone,
+        company: payload.company,
+        country: payload.country,
+        project_type: payload.project_type,
+        budget: payload.budget,
+        preferred_contact: payload.preferred_contact,
+        message: payload.description,
+      });
     form.reset();
     setTimeout(() => { setState("idle"); close(); }, 2200);
   };

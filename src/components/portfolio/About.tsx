@@ -33,11 +33,16 @@ export function About() {
           transition={{ duration: 0.7 }}
           className="lg:col-span-4"
         >
-          <div className="relative rounded-3xl overflow-hidden glass p-3">
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
-              <img src={CEO_URL} alt="Amurun Destiny" className="h-full w-full object-cover" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
+          <div className="relative rounded-3xl glass p-3 sm:p-4">
+            {/* No overflow clip on the photo box so the full neon ring stays visible */}
+            <div className="relative rounded-2xl bg-black/40 aspect-[4/5] flex items-center justify-center overflow-visible">
+              <img
+                src={CEO_URL}
+                alt="Amurun Destiny"
+                className="h-[92%] w-[92%] object-contain object-center select-none"
+                loading="lazy"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-2xl bg-gradient-to-t from-black/80 via-black/25 to-transparent pt-16 pb-4 px-4">
                 <div className="text-xs uppercase tracking-widest text-emerald-300">Amurun Destiny</div>
                 <div className="text-lg font-display font-bold text-metallic">Founder & CEO — D4 TECH</div>
               </div>

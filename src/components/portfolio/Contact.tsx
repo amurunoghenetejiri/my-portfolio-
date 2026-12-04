@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Loader2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { notifyTelegramLead } from "@/lib/notify-telegram";
 import { useContactInfo } from "@/lib/site-content";
 import { GlassCard, Section } from "./Section";
 import { SocialIcon } from "./SocialIcon";
@@ -25,6 +26,14 @@ export function Contact() {
     const { error: err } = await supabase.from("messages").insert({ name, email: emailVal, phone, subject, message });
     if (err) { setError(err.message); setState("error"); return; }
     setState("sent");
+      void notifyTelegramLead({
+        action: "Contact form message",
+        name,
+        email: emailVal,
+        phone,
+        subject,
+        message,
+      });
     form.reset();
     setTimeout(() => setState("idle"), 4000);
   };
