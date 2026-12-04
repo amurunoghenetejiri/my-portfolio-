@@ -35,11 +35,10 @@ export function About() {
         >
           <div className="relative rounded-3xl overflow-hidden glass p-2.5 sm:p-3">
             <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-black">
-              {/* Image is pre-padded 4:5 so the full neon ring fits inside the box */}
               <img
                 src={CEO_URL}
                 alt="Amurun Destiny"
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-contain object-center"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
