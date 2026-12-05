@@ -13,6 +13,7 @@ export function HireMeDialog() {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [preferredContact, setPreferredContact] = useState("");
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -56,6 +57,7 @@ export function HireMeDialog() {
       full_name: String(fd.get("full_name") || "").trim(),
       email: String(fd.get("email") || "").trim(),
       phone: String(fd.get("phone") || "").trim() || null,
+      whatsapp: String(fd.get("whatsapp") || "").trim() || null,
       company: String(fd.get("company") || "").trim() || null,
       country: String(fd.get("country") || "").trim() || null,
       project_type: String(fd.get("project_type") || "").trim() || null,
@@ -83,7 +85,12 @@ export function HireMeDialog() {
         project_type: payload.project_type,
         budget: payload.budget,
         preferred_contact: payload.preferred_contact,
-        message: payload.description,
+        phone: payload.phone || payload.whatsapp || null,
+        message: [
+          payload.description,
+          payload.preferred_contact ? `Preferred contact: ${payload.preferred_contact}` : "",
+          payload.whatsapp ? `WhatsApp: ${payload.whatsapp}` : "",
+        ].filter(Boolean).join("\n"),
       });
     form.reset();
     setTimeout(() => { setState("idle"); close(); }, 2200);
@@ -134,7 +141,52 @@ export function HireMeDialog() {
                 <Field label="Country" name="country" placeholder="Nigeria" />
                 <SelectField label="Project Type" name="project_type" options={["Web App", "Mobile App", "Website", "Branding / Design", "AI / Automation", "Consulting", "Other"]} />
                 <SelectField label="Budget" name="budget" options={["< $500", "$500 – $2,000", "$2,000 – $5,000", "$5,000 – $15,000", "$15,000+", "Discuss"]} />
-                <SelectField label="Preferred Contact" name="preferred_contact" options={["Email", "WhatsApp", "Phone Call", "Any"]} />
+                <div>
+                  <label htmlFor="preferred_contact" className="block text-xs uppercase tracking-[0.24em] text-muted-foreground mb-2">Preferred Contact</label>
+                  <select
+                    id="preferred_contact"
+                    name="preferred_contact"
+                    value={preferredContact}
+                    onChange={(e) => setPreferredContact(e.target.value)}
+                    className="w-full rounded-2xl border border-border/60 bg-card/40 backdrop-blur px-4 py-3 text-sm outline-none transition focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20"
+                  >
+                    <option value="" disabled>Select…</option>
+                    {["Email", "WhatsApp", "Phone Call", "Any"].map((o) => (
+                      <option key={o} value={o} className="bg-black">{o}</option>
+                    ))}
+                  </select>
+                </div>
+                {preferredContact === "WhatsApp" && (
+                  <Field
+                    label="WhatsApp Number *"
+                    name="whatsapp"
+                    type="tel"
+                    placeholder="+234 …"
+                    required
+                  />
+                )}
+                {preferredContact === "Phone Call" && (
+                  <Field
+                    label="Phone Number *"
+                    name="phone"
+                    type="tel"
+                    placeholder="+234 …"
+                    required
+                  />
+                )}
+                {preferredContact === "Email" && (
+                  <p className="text-xs text-muted-foreground md:col-span-2">
+                    We&apos;ll reach you on the email you entered above.
+                  </p>
+                )}
+                {preferredContact === "Any" && (
+                  <Field
+                    label="WhatsApp or Phone (optional)"
+                    name="whatsapp"
+                    type="tel"
+                    placeholder="+234 …"
+                  />
+                )}
               </div>
               <div>
                 <label htmlFor="description" className="block text-xs uppercase tracking-[0.24em] text-muted-foreground mb-2">Project Description *</label>
