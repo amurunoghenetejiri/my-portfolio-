@@ -53,19 +53,29 @@ export function HireMeDialog() {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
+    const whatsapp = String(fd.get("whatsapp") || "").trim() || null;
+    const phoneRaw = String(fd.get("phone") || "").trim() || null;
+    const preferred = String(fd.get("preferred_contact") || "").trim() || null;
+    const descriptionRaw = String(fd.get("description") || "").trim();
+    // leads table has phone, not whatsapp — merge WhatsApp into phone + description
+    const phone = phoneRaw || whatsapp;
+    const description = [
+      descriptionRaw,
+      preferred ? `Preferred contact: ${preferred}` : "",
+      whatsapp ? `WhatsApp: ${whatsapp}` : "",
+    ].filter(Boolean).join("\n");
     const payload = {
       full_name: String(fd.get("full_name") || "").trim(),
       email: String(fd.get("email") || "").trim(),
-      phone: String(fd.get("phone") || "").trim() || null,
-      whatsapp: String(fd.get("whatsapp") || "").trim() || null,
+      phone,
       company: String(fd.get("company") || "").trim() || null,
       country: String(fd.get("country") || "").trim() || null,
       project_type: String(fd.get("project_type") || "").trim() || null,
       budget: String(fd.get("budget") || "").trim() || null,
-      preferred_contact: String(fd.get("preferred_contact") || "").trim() || null,
-      description: String(fd.get("description") || "").trim(),
+      preferred_contact: preferred,
+      description,
     };
-    if (!payload.full_name || !payload.email || !payload.description) {
+    if (!payload.full_name || !payload.email || !descriptionRaw) {
       setError("Please fill in name, email, and project description.");
       setState("error");
       return;
@@ -85,12 +95,7 @@ export function HireMeDialog() {
         project_type: payload.project_type,
         budget: payload.budget,
         preferred_contact: payload.preferred_contact,
-        phone: payload.phone || payload.whatsapp || null,
-        message: [
-          payload.description,
-          payload.preferred_contact ? `Preferred contact: ${payload.preferred_contact}` : "",
-          payload.whatsapp ? `WhatsApp: ${payload.whatsapp}` : "",
-        ].filter(Boolean).join("\n"),
+        message: description,
       });
     form.reset();
     setTimeout(() => { setState("idle"); close(); }, 2200);
